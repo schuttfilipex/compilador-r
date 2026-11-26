@@ -1,0 +1,287 @@
+LINHA  COL  TOKEN   LEXEMA
+    9    1  ID      calcular_media
+    9   16  ATRIB   <-
+    9   19  PR      function
+    9   27  DELIM   (
+    9   28  ID      vetor_notas
+    9   39  DELIM   )
+    9   41  DELIM   {
+   10    3  ID      soma
+   10    8  ATRIB   <-
+   10   11  ID      sum
+   10   14  DELIM   (
+   10   15  ID      vetor_notas
+   10   26  DELIM   )
+   11    3  ID      quantidade
+   11   14  ATRIB   <-
+   11   17  ID      length
+   11   23  DELIM   (
+   11   24  ID      vetor_notas
+   11   35  DELIM   )
+   12    3  ID      media
+   12    9  ATRIB   <-
+   12   12  ID      soma
+   12   17  OP      /
+   12   19  ID      quantidade
+   13    3  ID      return
+   13    9  DELIM   (
+   13   10  ID      media
+   13   15  DELIM   )
+   14    1  DELIM   }
+   17    1  ID      classificar_desempenho
+   17   24  ATRIB   <-
+   17   27  PR      function
+   17   35  DELIM   (
+   17   36  ID      media
+   17   41  DELIM   )
+   17   43  DELIM   {
+   18    3  PR      if
+   18    6  DELIM   (
+   18    7  ID      media
+   18   13  REL     >=
+   18   16  NUM     7.0
+   18   19  DELIM   )
+   18   21  DELIM   {
+   19    5  ID      status
+   19   12  ATRIB   <-
+   19   15  STRING  "Aprovado"
+   20    3  DELIM   }
+   20    5  PR      else
+   20   10  PR      if
+   20   13  DELIM   (
+   20   14  ID      media
+   20   20  REL     >=
+   20   23  NUM     5.0
+   20   26  DELIM   )
+   20   28  DELIM   {
+   21    5  ID      status
+   21   12  ATRIB   <-
+   21   15  STRING  "Recuperacao"
+   22    3  DELIM   }
+   22    5  PR      else
+   22   10  DELIM   {
+   23    5  ID      status
+   23   12  ATRIB   <-
+   23   15  STRING  "Reprovado"
+   24    3  DELIM   }
+   25    3  ID      return
+   25    9  DELIM   (
+   25   10  ID      status
+   25   16  DELIM   )
+   26    1  DELIM   }
+   31    1  ID      estudantes
+   31   12  ATRIB   <-
+   31   15  ID      c
+   31   16  DELIM   (
+   31   17  STRING  "Ana"
+   31   22  DELIM   ,
+   31   24  STRING  "Bruno"
+   31   31  DELIM   ,
+   31   33  STRING  "Carla"
+   31   40  DELIM   ,
+   31   42  STRING  "Daniel"
+   31   50  DELIM   )
+   32    1  ID      notas_p1
+   32   12  ATRIB   <-
+   32   15  ID      c
+   32   16  DELIM   (
+   32   17  NUM     8.5
+   32   20  DELIM   ,
+   32   22  NUM     4.0
+   32   25  DELIM   ,
+   32   27  NUM     6.0
+   32   30  DELIM   ,
+   32   32  NUM     2.5
+   32   35  DELIM   )
+   33    1  ID      notas_p2
+   33   12  ATRIB   <-
+   33   15  ID      c
+   33   16  DELIM   (
+   33   17  NUM     7.5
+   33   20  DELIM   ,
+   33   22  NUM     5.5
+   33   25  DELIM   ,
+   33   27  NUM     6.5
+   33   30  DELIM   ,
+   33   32  NUM     3.0
+   33   35  DELIM   )
+   36    1  ID      turma
+   36    7  ATRIB   <-
+   36   10  ID      data.frame
+   36   20  DELIM   (
+   37    3  ID      Nome
+   37    8  ATRIB   =
+   37   10  ID      estudantes
+   37   20  DELIM   ,
+   38    3  ID      P1
+   38    6  ATRIB   =
+   38    8  ID      notas_p1
+   38   16  DELIM   ,
+   39    3  ID      P2
+   39    6  ATRIB   =
+   39    8  ID      notas_p2
+   40    1  DELIM   )
+   44    1  ID      total_alunos
+   44   14  ATRIB   <-
+   44   17  ID      nrow
+   44   21  DELIM   (
+   44   22  ID      turma
+   44   27  DELIM   )
+   45    1  ID      medias_finais
+   45   15  ATRIB   <-
+   45   18  ID      c
+   45   19  DELIM   (
+   45   20  DELIM   )
+   46    1  ID      status_alunos
+   46   15  ATRIB   <-
+   46   18  ID      c
+   46   19  DELIM   (
+   46   20  DELIM   )
+   49    1  PR      for
+   49    5  DELIM   (
+   49    6  ID      i
+   49    8  PR      in
+   49   11  NUM     1
+   49   12  OP      :
+   49   13  ID      total_alunos
+   49   25  DELIM   )
+   49   27  DELIM   {
+   50    3  ID      notas_aluno
+   50   15  ATRIB   <-
+   50   18  ID      c
+   50   19  DELIM   (
+   50   20  ID      turma
+   50   25  OP      $
+   50   26  ID      P1
+   50   28  DELIM   [
+   50   29  ID      i
+   50   30  DELIM   ]
+   50   31  DELIM   ,
+   50   33  ID      turma
+   50   38  OP      $
+   50   39  ID      P2
+   50   41  DELIM   [
+   50   42  ID      i
+   50   43  DELIM   ]
+   50   44  DELIM   )
+   51    3  ID      media_aluno
+   51   15  ATRIB   <-
+   51   18  ID      calcular_media
+   51   32  DELIM   (
+   51   33  ID      notas_aluno
+   51   44  DELIM   )
+   53    3  ID      medias_finais
+   53   17  ATRIB   <-
+   53   20  ID      c
+   53   21  DELIM   (
+   53   22  ID      medias_finais
+   53   35  DELIM   ,
+   53   37  ID      media_aluno
+   53   48  DELIM   )
+   54    3  ID      status_alunos
+   54   17  ATRIB   <-
+   54   20  ID      c
+   54   21  DELIM   (
+   54   22  ID      status_alunos
+   54   35  DELIM   ,
+   54   37  ID      classificar_desempenho
+   54   59  DELIM   (
+   54   60  ID      media_aluno
+   54   71  DELIM   )
+   54   72  DELIM   )
+   55    1  DELIM   }
+   58    1  ID      turma
+   58    6  OP      $
+   58    7  ID      MediaFinal
+   58   18  ATRIB   <-
+   58   21  ID      medias_finais
+   59    1  ID      turma
+   59    6  OP      $
+   59    7  ID      Status
+   59   14  ATRIB   <-
+   59   17  ID      status_alunos
+   63    1  ID      cat
+   63    4  DELIM   (
+   63    5  STRING  "==================================================\n"
+   63   59  DELIM   )
+   64    1  ID      cat
+   64    4  DELIM   (
+   64    5  STRING  "       RELATÓRIO DE DESEMPENHO DA TURMA           \n"
+   64   59  DELIM   )
+   65    1  ID      cat
+   65    4  DELIM   (
+   65    5  STRING  "==================================================\n\n"
+   65   61  DELIM   )
+   67    1  ID      print
+   67    6  DELIM   (
+   67    7  ID      turma
+   67   12  DELIM   )
+   69    1  ID      cat
+   69    4  DELIM   (
+   69    5  STRING  "\n--------------------------------------------------\n"
+   69   61  DELIM   )
+   70    1  ID      cat
+   70    4  DELIM   (
+   70    5  STRING  "Resumo Estatístico Geral:\n"
+   70   34  DELIM   )
+   71    1  ID      media_geral_turma
+   71   19  ATRIB   <-
+   71   22  ID      calcular_media
+   71   36  DELIM   (
+   71   37  ID      turma
+   71   42  OP      $
+   71   43  ID      MediaFinal
+   71   53  DELIM   )
+   72    1  ID      cat
+   72    4  DELIM   (
+   72    5  STRING  "Média Geral da Turma:"
+   72   28  DELIM   ,
+   72   30  ID      round
+   72   35  DELIM   (
+   72   36  ID      media_geral_turma
+   72   53  DELIM   ,
+   72   55  NUM     2
+   72   56  DELIM   )
+   72   57  DELIM   ,
+   72   59  STRING  "\n"
+   72   63  DELIM   )
+   73    1  ID      cat
+   73    4  DELIM   (
+   73    5  STRING  "==================================================\n"
+   73   59  DELIM   )
+   74    1  FIM     
+
+Tabela de símbolos (identificadores):
+ÍNDICE  LEXEMA                   1ª OCORRÊNCIA (linha)
+     1  calcular_media           9
+     2  vetor_notas              9
+     3  soma                     10
+     4  sum                      10
+     5  quantidade               11
+     6  length                   11
+     7  media                    12
+     8  return                   13
+     9  classificar_desempenho   17
+    10  status                   19
+    11  estudantes               31
+    12  c                        31
+    13  notas_p1                 32
+    14  notas_p2                 33
+    15  turma                    36
+    16  data.frame               36
+    17  Nome                     37
+    18  P1                       38
+    19  P2                       39
+    20  total_alunos             44
+    21  nrow                     44
+    22  medias_finais            45
+    23  status_alunos            46
+    24  i                        49
+    25  notas_aluno              50
+    26  media_aluno              51
+    27  MediaFinal               58
+    28  Status                   59
+    29  cat                      63
+    30  print                    67
+    31  media_geral_turma        71
+    32  round                    72
